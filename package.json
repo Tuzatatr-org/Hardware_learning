@@ -1,0 +1,15 @@
+{
+  "name": "organ-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node dev/build.js",
+    "dev": "node dev/build.js && node dev/server.js",
+    "test": "node dev/build.js && node --test dev/server.test.js",
+    "deploy": "node dev/build.js && tgcloud push"
+  },
+  "devDependencies": {
+    "@tgcloud/cli": "^0.3.0"
+  }
+}

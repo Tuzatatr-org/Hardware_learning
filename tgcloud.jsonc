@@ -1,0 +1,9 @@
+{
+  "$schema": "./node_modules/@tgcloud/cli/schema/tgcloud.json",
+  "static": {
+    // "npm run build" shu papkani yaratadi
+    "source": "dist",
+    // Yangi dars chiqqanda telefon eski nusxani ko'rsatib qolmasin
+    "headers": [{ "path": "/*", "set": { "Cache-Control": "no-cache" } }, { "path": "/fonts/*", "set": { "Cache-Control": "public, max-age=2592000" } }]
+  }
+}

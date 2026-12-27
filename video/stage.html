@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8"><title>Video sahnasi</title>
+<link rel="stylesheet" href="../app/css/app.css">
+<style>html,body{margin:0;background:#000;overflow:hidden}svg{display:block;width:100vw;height:100vh;max-width:none}</style></head>
+<body><svg id="s" viewBox="0 0 360 640"></svg>
+<script type="module">
+const id = new URLSearchParams(location.search).get("id");
+const words = await (await fetch(`audio/${id}.json`)).json();
+const video = (await import(`./scenes/${id}.js`)).default(words);
+await Promise.all(['700 24px "Barlow Semi"', '600 24px "Barlow Semi"', "600 16px Barlow", "500 16px Barlow", '600 16px "JetBrains Mono"'].map((f) => document.fonts.load(f, "Aoʻ‘’ Ω≈")));
+const s = document.getElementById("s");
+window.length = video.length;
+window.seek = (t) => { s.innerHTML = video.frame(t); };
+window.seek(0);
+window.ready = true;
+</script></body></html>

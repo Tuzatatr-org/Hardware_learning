@@ -1,0 +1,220 @@
+// dasturlash darslari. Testda to'g'ri javob har doim birinchi yoziladi.
+export default [
+  {
+    id: "sw1", track: "dasturlash", minutes: 6, sim: "robot", art: "robot",
+    title: "Algoritm",
+    hook: "Kompyuter nega aynan siz aytganni qiladi?",
+    guess: { options: ["U maqsadni o‘zi tushunadi", "U buyruqlarni faqat tartib bilan bajaradi", "U eng qisqa yo‘lni o‘zi topadi"], right: 1 },
+    tryTitle: "Robotni quvvat olish joyiga olib boring",
+    missions: [
+      "Buyruqlarni terib, robotni zaryadlagichga yetkazing.",
+      "Tayyor dasturda bitta xato bor. Toping va almashtiring.",
+    ],
+    why: [
+      { fig: "tea", title: "Algoritm aniq qadamlardan iborat", text: "“Choy damla” degan gapni odam tushunadi, kompyuter esa yo‘q. Unga har bir qadam, miqdor va tartib kerak." },
+      { fig: "order", title: "Tartib natijani o‘zgartiradi", text: "Bir xil uchta buyruq boshqa tartibda boshqa joyga olib boradi. Dastur ishlamasa, avval tartibni tekshiring." },
+      { fig: "debug", title: "Xatoni qadamma-qadam toping", text: "Robotni bittadan yurgizing va har qadamda “hozir qayerda bo‘lishi kerak edi?” deb so‘rang. Farq chiqqan joyda xato turibdi. Bu usul debug deyiladi." },
+    ],
+    quiz: [
+      { q: "Algoritm nima?", options: ["Natijaga olib boradigan aniq qadamlar ketma-ketligi", "Dasturlash tilining nomi", "Kompyuterning tezligi", "Xatosiz yozilgan kod"], why: "Algoritmni qog‘ozda ham yozsa bo‘ladi. Dasturlash tili uni kompyuterga tushuntirish uchun kerak." },
+      { q: "Robot shimolga qarab turibdi. Buyruqlar: oldinga, o‘ngga buril, oldinga. U qayerda to‘xtaydi?", options: ["Bir katak shimolda va bir katak sharqda", "Ikki katak shimolda", "Bir katak shimolda va bir katak g‘arbda", "Boshlagan joyida"], why: "Birinchi qadam shimolga. O‘ngga burilgach u sharqqa qaraydi, ikkinchi qadam sharqqa." },
+      { q: "Robot devorga urildi. Eng ehtimolli sabab qaysi?", options: ["Buyruqlardan biri noto‘g‘ri yoki o‘rnida emas", "Robot buyruqni o‘zicha o‘zgartirgan", "Kompyuter tasodifiy buyruq tanlagan", "Robot tezlashib ketgan"], why: "Kompyuter buyruqni o‘zgartirmaydi. Xato deyarli har doim biz yozgan qadamlarda." },
+      { q: "“Choy damla” buyrug‘i kompyuterga nega yetarli emas?", options: ["Qancha suv, qaysi choy va necha daqiqa ekani aytilmagan", "Buyruq juda uzun", "Buyruq inglizcha emas", "Kompyuter choyni bilmaydi, boshqa hammasi joyida"], why: "Noaniq joyni odam o‘zi to‘ldiradi, kompyuter esa to‘ldirmaydi. Har bir tafsilotni yozish kerak." },
+    ],
+    task: "Do‘stingizga qog‘ozdan samolyot yasashni faqat og‘zaki buyruqlar bilan o‘rgating. U aynan aytganingizni qilsin.",
+    links: [
+      { label: "Harvard CS50x, bepul kurs (inglizcha)", url: "https://cs50.harvard.edu/x/" },
+    ],
+  },
+  {
+    id: "sw2", track: "dasturlash", minutes: 6, sim: "boxes", art: "vars",
+    title: "O'zgaruvchi va turlar",
+    hook: "25 va \"25\" nega har xil?",
+    guess: { options: ["Farqi yo'q, ikkalasi bir xil", "Biri son, ikkinchisi matn", "Ikkinchisi kattaroq son"], right: 1 },
+    tryTitle: "Qiymatlarni qutilarga soling",
+    missions: [
+      "int qutisiga 25.7 ni soling. Kasr qismi qayerga ketdi?",
+      "byte qutisiga 300 ni soling.",
+      "String qutisiga \"25\" ni solib, unga 5 qo'shing.",
+    ],
+    why: [
+      { fig: "sizes", title: "Tur qutining o'lchamini belgilaydi", text: "O'zgaruvchi xotiradagi nomlangan quti. Turi unga nima sig'ishini aytadi: byte 255 gacha, int kasrsiz son, float kasrli son, String esa matn saqlaydi." },
+      { fig: "odo", title: "Sig'magan son boshidan aylanadi", text: "byte eng ko'pi 255 ni saqlaydi. Unga 1 qo'shsangiz, hisoblagich kabi yana 0 chiqadi. Dastur xato bermaydi, shunchaki noto'g'ri son bilan ishlayveradi." },
+      { fig: "glue", title: "+ belgisi turga qarab ishlaydi", text: "Sonlar qo'shiladi: 25 + 5 = 30. Matnlar esa ulanadi: \"25\" + \"5\" = \"255\". Telefondan yoki Serial'dan kelgan qiymat matn bo'ladi, uni avval songa aylantiring." },
+    ],
+    note: "Arduino Uno'da int 32 767 gacha, ESP32 va STM32 da esa 2 milliarddan ortiq son saqlaydi.",
+    quiz: [
+      { q: "Ekranga nima chiqadi?", code: "int x = 25.7;\nSerial.println(x);", options: ["25", "26", "25.7", "Xato beradi"], why: "int kasr qismini tashlab yuboradi. U yaxlitlamaydi, shunchaki kesadi." },
+      { q: "Qaysi qiymat byte turiga sig'maydi?", options: ["300", "0", "128", "255"], why: "byte 0 dan 255 gacha saqlaydi. 300 yozilsa, ichida 44 qoladi: 300 − 256 = 44." },
+      { q: "s ning qiymati qanday bo'ladi?", code: "String s = \"12\";\ns = s + 3;", options: ["\"123\"", "15", "\"15\"", "Xato beradi"], why: "s matn, shuning uchun + belgisi 3 ni yoniga ulaydi. Qo'shish uchun avval s.toInt() bilan songa aylantiriladi." },
+      { q: "Harorat sensori 23.46 qaytaradi. Uni qaysi turda saqlaysiz?", options: ["float", "int", "byte", "bool"], why: "float kasrli sonni saqlaydi. int bo'lsa, 23 qolib, aniqlik yo'qoladi." },
+    ],
+    task: "Wokwi'da byte turidagi sanagich oching va uni har 50 ms da 1 ga oshirib, Serial monitorga chiqaring. 255 dan keyin nima bo'ladi?",
+    links: [
+      { label: "SparkFun: ma'lumot turlari (inglizcha)", url: "https://learn.sparkfun.com/tutorials/data-types-in-arduino/all" },
+    ],
+  },
+  {
+    id: "sw3", track: "dasturlash", minutes: 6, sim: "climate", art: "house",
+    title: "Shartlar",
+    hook: "Issiqxona oynani qachon ochishni qanday biladi?",
+    guess: { options: ["Odam har safar buyruq beradi", "Har kuni bir xil soatda ochadi", "Haroratni chegara bilan solishtiradi"], right: 2 },
+    tryTitle: "Issiqxona shartlarini sozlang",
+    missions: [
+      "Ochish chegarasini 30 °C atrofiga qo'ying, oyna ochilsin.",
+      "Oyna to'xtovsiz ochilib-yopilyapti. Yopish chegarasini pastroq qo'yib, uni tinchlantiring.",
+      "Yomg'ir boshlandi. Oynani yopiq tutadigan shartni yoqing.",
+    ],
+    why: [
+      { fig: "fork", title: "Shart yo'lni tanlaydi", text: "if ichidagi savolga faqat ikki javob bor: ha yoki yo'q. Ha bo'lsa birinchi blok, yo'q bo'lsa else bloki ishlaydi. Savol har aylanishda qayta beriladi." },
+      { fig: "gates", title: "Ikki savolni birlashtirsa bo'ladi", text: "&& ikkala shart ham to'g'ri bo'lishini talab qiladi: issiq va yomg'ir yo'q. || uchun bittasi yetadi: issiq yoki tugma bosilgan. ! belgisi javobni teskarisiga aylantiradi." },
+      { fig: "hyst", title: "Ikki chegara pirpirashni to'xtatadi", text: "Harorat 29.9 va 30.1 orasida tebranib tursa, bitta chegara oynani to'xtovsiz ochib-yopadi. 30 da ochib, 26 da yopsangiz, motor tinch ishlaydi." },
+    ],
+    quiz: [
+      { q: "t = 30 bo'lsa, qaysi buyruq bajariladi?", code: "if (t > 30) och();\nelse yop();", options: ["yop()", "och()", "Ikkalasi ham", "Hech qaysisi"], why: "30 soni 30 dan katta emas, unga teng. Chegaraning o'zi ham kirsin desangiz, >= yoziladi." },
+      { q: "Chiroq faqat qorong'i bo'lganda va odam borida yonsin. Qaysi shart to'g'ri?", options: ["qorongi && odam", "qorongi || odam", "!qorongi && odam", "qorongi == odam"], why: "Ikkala shart ham bajarilishi kerak, shuning uchun && ishlatiladi. || bo'lsa, kunduzi ham odam kirishi bilan yonardi." },
+      { q: "Oyna 30 °C da ochiladi va 26 °C da yopiladi. Hozir 28 °C. Oyna qanday holatda?", options: ["Oldingi holatida qoladi", "Albatta ochiq", "Albatta yopiq", "Yarim ochiq"], why: "26 va 30 orasida ikkala shart ham bajarilmaydi. Shuning uchun oyna oxirgi holatini saqlaydi." },
+      { q: "Ochish va yopish uchun nega ikkita har xil chegara qo'yiladi?", options: ["Motor chegara atrofida to'xtovsiz yurib-to'xtamasligi uchun", "Harorat aniqroq o'lchanishi uchun", "Kod qisqaroq bo'lishi uchun", "Sensor kamroq tok olishi uchun"], why: "Sensor qiymati doim ozgina tebranadi. Bitta chegarada har tebranish motorni yurgizadi va uni tez ishdan chiqaradi." },
+    ],
+    task: "Potensiometr bilan ikki chegarali dastur yozing: qiymat 600 dan oshsa LED yonsin, 400 dan tushsa o'chsin.",
+    links: [
+      { label: "Arduino: if sharti (inglizcha)", url: "https://docs.arduino.cc/built-in-examples/control-structures/ifStatementConditional/" },
+    ],
+  },
+  {
+    id: "sw4", track: "dasturlash", minutes: 6, sim: "loops", art: "strip",
+    title: "Sikllar",
+    hook: "1000 ta buyruqni bitta qatorda qanday yozamiz?",
+    guess: { options: ["Nusxa ko‘chirib chiqamiz", "Takrorlashni kompyuterning o‘ziga topshiramiz", "Kuchliroq kompyuter olamiz"], right: 1 },
+    tryTitle: "Bitta sikl bilan LEDlarni yoqing",
+    missions: [
+      "0 dan 9 gacha hamma LEDni yoqing.",
+      "Faqat juft raqamlarini yoqing: 0, 2, 4, 6, 8.",
+      "Faqat oxirgi uchtasini yoqing: 7, 8, 9.",
+    ],
+    why: [
+      { fig: "flow", title: "Sikl uchta savolga javob beradi", text: "Qayerdan boshlaymiz, qachongacha davom etamiz va har safar qancha qo‘shamiz? Shart “yo‘q” bo‘lgan zahoti sikl tugaydi." },
+      { fig: "index", title: "Sanoq noldan boshlanadi", text: "10 ta LED 0 dan 9 gacha raqamlanadi. Shuning uchun shart i < 10 bo‘ladi: 10-raqamli LED yo‘q." },
+      { fig: "forever", title: "Qadam nol bo‘lsa, sikl tugamaydi", text: "i o‘zgarmasa, shart doim “ha” bo‘lib qoladi va dastur shu joyda qotadi. Ba’zan bu ataylab qilinadi: Arduino’dagi loop() aynan cheksiz sikl." },
+    ],
+    quiz: [
+      { q: "Bu sikl necha marta takrorlanadi?", code: "for (int i = 0; i < 5; i = i + 1)", options: ["5", "4", "6", "Cheksiz"], why: "i ning qiymatlari 0, 1, 2, 3, 4. Bu beshta qiymat." },
+      { q: "10 ta LED 0 dan 9 gacha raqamlangan. Hammasini yoqish uchun shart qanday bo‘ladi?", options: ["i < 10", "i < 9", "i > 10", "i < 1"], why: "i < 10 da oxirgi qiymat 9 bo‘ladi. i < 9 yozilsa, oxirgi LED yonmay qoladi." },
+      { q: "Siklda i = i + 0 yozilgan. Nima bo‘ladi?", options: ["Sikl hech qachon tugamaydi", "Sikl bir marta bajariladi", "Hamma LED birdan yonadi", "Sikl umuman boshlanmaydi"], why: "i bir joyda qotib qoladi, shart doim to‘g‘ri bo‘ladi va dastur sikldan chiqolmaydi." },
+      { q: "Qaysi LEDlar yonadi?", code: "for (int i = 1; i < 10; i = i + 2) {\n  yoq(i);\n}", options: ["1, 3, 5, 7, 9", "0, 2, 4, 6, 8", "1, 2, 3, 4, 5", "2, 4, 6, 8, 10"], why: "1 dan boshlab har safar 2 qo‘shiladi. 11 ga yetganda shart “yo‘q” bo‘ladi." },
+    ],
+    task: "Wokwi’da 5 ta LED ulang va ularni bitta for sikli bilan navbatma-navbat yoqing.",
+    links: [
+      { label: "Harvard CS50x, C tili haftasi (inglizcha)", url: "https://cs50.harvard.edu/x/" },
+    ],
+  },
+  {
+    id: "sw5", track: "dasturlash", minutes: 6, sim: "func", art: "maker",
+    title: "Funksiyalar",
+    hook: "Bir xil kodni uch joyga ko'chirish nega yomon?",
+    guess: { options: ["Bittasini tuzatib, qolganini unutasiz", "Kompyuter nusxani o'qiy olmaydi", "Dastur birinchi nusxada to'xtab qoladi"], right: 0 },
+    tryTitle: "Pauzani uch xil usulda o'zgartiring",
+    missions: [
+      "\"Nusxa\" usuli: sariq sonlarni bosib, uchala pauzani ham 500 ms qiling.",
+      "\"Funksiya\" usuli: pauzani bitta tuzatish bilan 300 ms qiling.",
+      "\"Parametr\" usuli: har LEDga har xil pauza bering.",
+    ],
+    why: [
+      { fig: "onefix", title: "Bitta joyda tuzating", text: "Kod uch joyga ko'chirilsa, har o'zgarishni uch marta qilish kerak va bittasi baribir unutiladi. Funksiya bitta joyda yoziladi, undan hamma foydalanadi." },
+      { fig: "machine", title: "Funksiya qiymat oladi va qaytaradi", text: "Qavs ichidagi qiymatlar parametr deyiladi, ular funksiyaga kiradi. return natijani tashqariga chiqaradi. Hech narsa qaytarmaydigan funksiya oldiga void yoziladi." },
+      { fig: "jump", title: "Chaqiruv sakraydi va qaytadi", text: "Dastur miltilla(5) ga yetganda funksiya ichiga o'tadi, uni oxirigacha bajaradi va chaqirilgan joyidan davom etadi. Har chaqiruvda p yangi qiymat oladi." },
+    ],
+    quiz: [
+      { q: "n ning qiymati necha bo'ladi?", code: "int yuza(int a, int b) {\n  return a * b;\n}\nint n = yuza(4, 5);", options: ["20", "9", "45", "0"], why: "4 va 5 parametr bo'lib a va b ga tushadi. return ularning ko'paytmasini qaytaradi." },
+      { q: "Funksiya oldidagi void nimani bildiradi?", options: ["Funksiya natija qaytarmaydi", "Funksiya bo'sh, ichida kod yo'q", "Funksiya parametr olmaydi", "Funksiya faqat bir marta ishlaydi"], why: "void faqat qaytariladigan qiymat yo'qligini aytadi. Funksiya ichida buyruq ham, parametr ham bo'lishi mumkin." },
+      { q: "Dasturda miltilla() funksiyasi yozilgan, lekin uni hech kim chaqirmagan. Nima bo'ladi?", options: ["U bajarilmaydi", "U o'zi ishga tushadi", "Dastur yig'ilmaydi", "U faqat bir marta bajariladi"], why: "Funksiyani yozish kompyuterga uni o'rgatish degani. U nomi bilan chaqirilgandagina ishlaydi." },
+      { q: "LEDni boshqaradigan bir xil 5 qator kodda 12 joyda takrorlangan. Nima qilasiz?", options: ["Funksiyaga olib, 12 joyda chaqiraman", "12 joyda ehtiyot bo'lib tuzataman", "Har nusxaga izoh yozaman", "Har nusxani alohida faylga ko'chiraman"], why: "Funksiyada bitta tuzatish 12 joyga birdan ta'sir qiladi. Nusxalar esa vaqt o'tib bir-biridan farq qilib qoladi." },
+    ],
+    task: "O'zingiz yozgan dasturdan takrorlangan qatorlarni toping va ularni parametrli funksiyaga aylantiring.",
+    links: [
+      { label: "learncpp.com: funksiya parametrlari (inglizcha)", url: "https://www.learncpp.com/cpp-tutorial/introduction-to-function-parameters-and-arguments/" },
+    ],
+  },
+  {
+    id: "sw6", track: "dasturlash", minutes: 6, sim: "week", art: "shelf7",
+    title: "Massivlar",
+    hook: "Bir haftalik haroratdan o'rtachani qanday topamiz?",
+    guess: { options: ["Yettita alohida o'zgaruvchi ochamiz", "Qiymatlarni qatorga terib, sikl bilan yig'amiz", "Faqat oxirgi kunni olamiz"], right: 1 },
+    tryTitle: "Hafta haroratini sikl bilan yig'ing",
+    missions: [
+      "Siklni oxirigacha yurgizib, o'rtachani toping.",
+      "Ustunlarni surib, o'rtachani roppa-rosa 20 °C qiling.",
+      "Shartni i <= 7 qilib, siklni yana oxirigacha yurgizing.",
+    ],
+    why: [
+      { fig: "shelf", title: "Bitta nom, ko'p qiymat", text: "int t[7] yettita tokcha ochadi. t[0] birinchisi, t[6] oxirgisi. Raqam o'rniga o'zgaruvchi ham yozsa bo'ladi: t[i]." },
+      { fig: "sumup", title: "Sikl tokchalarni o'zi aylanib chiqadi", text: "yig noldan boshlanadi va sikl har safar navbatdagi qiymatni qo'shadi. Oxirida 7.0 ga bo'lamiz: 7 yozilsa, kasr qismi yo'qoladi." },
+      { fig: "beyond", title: "Chegaradan chiqmang", text: "t[7] degan tokcha yo'q, lekin C++ sizni to'xtatmaydi. U xotiradagi begona sonni o'qiydi, yozsangiz esa boshqa o'zgaruvchini buzadi. Shart i < 7 bo'lsin." },
+    ],
+    quiz: [
+      { q: "Ekranga nima chiqadi?", code: "int t[4] = {10, 20, 30, 40};\nSerial.println(t[2]);", options: ["30", "20", "40", "Xato beradi"], why: "Sanoq noldan: t[0] = 10, t[1] = 20, t[2] = 30." },
+      { q: "int a[10]; massivining oxirgi elementi qaysi?", options: ["a[9]", "a[10]", "a[1]", "a[11]"], why: "10 ta element 0 dan 9 gacha raqamlanadi. a[10] massivdan tashqarida." },
+      { q: "yig oxirida necha bo'ladi?", code: "int a[3] = {5, 6, 7};\nint yig = 0;\nfor (int i = 0; i < 3; i++)\n  yig = yig + a[i];", options: ["18", "7", "11", "3"], why: "yig navbat bilan 5, 11 va 18 bo'ladi. Sikl uchala elementni ham qo'shadi." },
+      { q: "Dastur massiv chegarasidan tashqariga yozib qo'ydi. Nima bo'lishi mumkin?", options: ["Boshqa o'zgaruvchining qiymati buziladi", "Massiv o'zi uzayadi", "Kompilyator dasturni to'xtatadi", "Qiymat birinchi elementga tushadi"], why: "Massiv yonida boshqa ma'lumot turadi. Xato butunlay boshqa joyda ko'rinadi, shuning uchun uni topish qiyin." },
+    ],
+    task: "Sensordan ketma-ket 10 ta o'lchov olib, massivga yozing. O'rtachasini, eng kattasini va eng kichigini chiqaring.",
+    links: [
+      { label: "Arduino: massivlar (inglizcha)", url: "https://docs.arduino.cc/language-reference/en/variables/data-types/array/" },
+    ],
+  },
+  {
+    id: "sw7", track: "dasturlash", minutes: 7, sim: "bughunt", art: "bug",
+    title: "Xatoni topish",
+    hook: "Kod ishlamayapti, qayerdan boshlaymiz?",
+    guess: { options: ["Qiymatlarni chiqarib, xato joyni toraytiramiz", "Hammasini o'chirib, qaytadan yozamiz", "Turli qatorlarni o'zgartirib ko'ramiz"], right: 0 },
+    tryTitle: "Uchta dasturdagi xatoni toping",
+    missions: [
+      "Ventilyator 18 °C da ham aylanyapti. Qatorlarni bosib, xatosini toping.",
+      "LED 5 soniya emas, bir lahza yonyapti. Xatosini toping.",
+      "Ekran 2.50 o'rniga 2.00 ko'rsatyapti. Xatosini toping.",
+    ],
+    why: [
+      { fig: "kinds", title: "Xatoning uch turi bor", text: "Yig'ilmagan dasturning qatorini kompilyator o'zi aytadi. Ishlab turib to'xtasa, Serial monitor yordam beradi. Eng qiyini uchinchisi: dastur ishlaydi, lekin natijasi noto'g'ri." },
+      { fig: "probe", title: "Taxmin qilmang, qiymatni ko'ring", text: "Har bosqichdan keyin Serial.println bilan qiymatni chiqaring. Birinchi noto'g'ri qiymat chiqqan joy xatoni ko'rsatadi." },
+      { fig: "halve", title: "Har safar yarmini tashlang", text: "Dasturning o'rtasidagi qiymatni tekshiring. To'g'ri bo'lsa, xato pastda, noto'g'ri bo'lsa, yuqorida. 1000 qatorga ham o'ntacha tekshiruv yetadi." },
+    ],
+    quiz: [
+      { q: "Bu shart nega doim to'g'ri chiqadi?", code: "if (t = 30) {\n  digitalWrite(FAN, HIGH);\n}", options: ["U t ga 30 yozib qo'yadi, taqqoslamaydi", "Chunki 30 juda kichik son", "if faqat matn bilan ishlaydi", "Chunki FAN oyog'i ulanmagan"], why: "Bitta = qiymat beradi. Natija 30, ya'ni noldan farqli, shuning uchun shart doim to'g'ri. Taqqoslash uchun == yoziladi." },
+      { q: "volt ning qiymati necha bo'ladi?", code: "int son = 512;\nfloat volt = son * 5 / 1023;", options: ["2.00", "2.50", "0.00", "5.00"], why: "son ham, 5 ham, 1023 ham butun, shuning uchun bo'lish kasrsiz bajariladi. 5.0 yozilsa, 2.50 chiqadi." },
+      { q: "Kompilyator 14-qatorda xato bor deyapti, lekin u yerda hammasi joyida. Avval qayerga qaraysiz?", options: ["13-qatorga: oxirida ; tushib qolgan bo'lishi mumkin", "Faylning eng oxiriga", "Birinchi qatorga", "Platadagi simlarga"], why: "Kompilyator ; yo'qligini keyingi qatorga yetganda sezadi. Shuning uchun xabardagi qator va undan oldingisini birga ko'ring." },
+      { q: "1000 qatorli dasturda xato bor. Eng tez yo'l qaysi?", options: ["O'rtasini tekshirib, har safar yarmini chiqarib tashlash", "Birinchi qatordan boshlab hammasini o'qish", "Dasturni noldan qayta yozish", "Har qatorga Serial.println qo'yish"], why: "Har tekshiruv qidiruv joyini ikki barobar kamaytiradi: 1000, 500, 250… O'ntacha qadamda bitta qator qoladi." },
+    ],
+    task: "Sherigingizning ishlaydigan dasturiga bitta xato qo'shing, u ham sizniki bilan shunday qilsin. Kim tezroq topadi?",
+    links: [
+      { label: "Arduino: xatoni topish asoslari (inglizcha)", url: "https://docs.arduino.cc/learn/microcontrollers/debugging/" },
+    ],
+  },
+  {
+    id: "sw8", track: "dasturlash", minutes: 7, sim: "gitmerge", art: "git",
+    title: "Git va GitHub",
+    hook: "Bitta faylni ikki kishi o'zgartirsa nima bo'ladi?",
+    guess: { options: ["Kim oxirgi saqlasa, o'shaniki qoladi", "Fayl buziladi", "Git ikkalasini birlashtiradi"], right: 2 },
+    tryTitle: "Ikki kishining ishini birlashtiring",
+    missions: [
+      "Siz va Bek har xil qatorni o'zgartiring, keyin birlashtiring.",
+      "Endi ikkovingiz bitta qatorni o'zgartirib, birlashtiring.",
+      "Konflikt chiqdi. Qaysi qator qolishini tanlang.",
+    ],
+    why: [
+      { fig: "snaps", title: "Commit loyihaning surati", text: "Har ishlaydigan qadamdan keyin commit qiling. Keyin nimadir buzilsa, oxirgi yaxshi holatga qaytasiz." },
+      { fig: "twolines", title: "Shoxchada bemalol tajriba qiling", text: "main doim ishlaydigan nusxa. Yangi ish alohida shoxchada qilinadi va tayyor bo'lgach merge bilan qo'shiladi. Bitta qatorni ikki kishi o'zgartirgan bo'lsa, konflikt chiqadi va uni odam hal qiladi." },
+      { fig: "cloudgit", title: "GitHub jamoaning umumiy joyi", text: "commit faqat kompyuteringizda saqlanadi. push uni GitHub'ga yuboradi, pull esa sheriklaringizning ishini olib keladi. Ishni pull bilan boshlab, push bilan tugating." },
+    ],
+    quiz: [
+      { q: "Konflikt qachon chiqadi?", options: ["Ikki shoxchada bitta qator har xil o'zgartirilganda", "Ikki kishi bitta loyihada ishlaganda", "Fayl juda katta bo'lganda", "Internet uzilganda"], why: "Har xil joydagi o'zgarishlarni Git o'zi qo'shadi. Bitta qatorda ikki xil javob bo'lsa, tanlovni odam qiladi." },
+      { q: "Siz commit qildingiz, lekin Bek o'zgarishni GitHub'da ko'rmayapti. Nega?", options: ["Siz push qilmagansiz", "Bek commit qilmagan", "Fayl nomi uzun", "Shoxchada ikkita commit bor"], why: "commit faqat kompyuteringizda turadi. GitHub'ga u push bilan chiqadi." },
+      { q: "Yangi g'oyani sinamoqchisiz, lekin ishlaydigan kod buzilmasin. Nima qilasiz?", options: ["Yangi shoxcha ochaman", "main ustida yozaveraman", "Loyihani o'chirib, qaytadan boshlayman", "Commit qilishni to'xtatib turaman"], why: "Shoxchadagi o'zgarish main'ga tegmaydi. G'oya yoqmasa, shoxcha shunchaki o'chiriladi." },
+      { q: "Qaysi commit xabari foydaliroq?", options: ["Tugma ikki marta bosilishi tuzatildi", "o'zgarishlar", "yangi versiya 2, oxirgisi", "asdf"], why: "Bir oydan keyin ham nima o'zgarganini bir qarashda bilish kerak. \"o'zgarishlar\" degan xabar hech narsa aytmaydi." },
+    ],
+    task: "GitHub'da jamoa uchun bitta repozitoriy oching. Har kim README fayliga o'z ismini alohida shoxchada qo'shib, birlashtirsin.",
+    links: [
+      { label: "Pro Git kitobi, o'zbekcha", url: "https://git-scm.com/book/uz/v2" },
+      { label: "GitHub: birinchi loyiha (inglizcha)", url: "https://docs.github.com/en/get-started/using-github/hello-world" },
+    ],
+  },
+];

@@ -1,0 +1,222 @@
+// firmware darslari. Testda to'g'ri javob har doim birinchi yoziladi.
+export default [
+  {
+    id: "fw1", track: "firmware", minutes: 5, sim: "blink", art: "chip",
+    title: "Mikrokontroller qanday ishlaydi",
+    hook: "Chip LEDni qachon yoqishni qayerdan biladi?",
+    guess: { options: ["Ichidagi dastur qatorma-qator aytib turadi", "LED o‘zi signal yuboradi", "Chip vaqtni taxmin qiladi"], right: 0 },
+    tryTitle: "Kodni chip ko‘zi bilan o‘qing",
+    missions: [
+      "“Keyingi qator”ni bosib boring. LED qaysi qatorda yonadi?",
+      "Pauzani 200 ms ga tushirib, dasturni ishga tushiring.",
+    ],
+    why: [
+      { fig: "inside", title: "Chip ichida uchta asosiy qism bor", text: "Flash dasturni saqlaydi, protsessor (CPU) uni qatorma-qator bajaradi, RAM vaqtinchalik qiymatlarni ushlab turadi. Natija oyoqlar (GPIO) orqali tashqariga chiqadi." },
+      { fig: "setuploop", title: "setup bir marta, loop to‘xtovsiz", text: "Plata yoqilganda setup() bir marta bajariladi. Keyin loop() boshidan oxirigacha qayta-qayta aylanadi, toki quvvat uzilmaguncha." },
+      { fig: "clock", title: "Bu juda tez bo‘ladi", text: "Arduino Uno soniyasiga 16 million takt bilan ishlaydi. delay() bo‘lmasa, LED shunchalik tez miltillaydiki, ko‘z uni doim yonib turgandek ko‘radi." },
+    ],
+    quiz: [
+      { q: "setup() ichidagi kod qachon bajariladi?", options: ["Plata yoqilganda yoki reset bosilganda, bir marta", "Har soniyada bir marta", "loop() bilan navbatma-navbat", "Faqat kompyuterga ulanganda"], why: "setup() tayyorgarlik uchun: oyoqlarni sozlaydi va o‘rnini loop()ga beradi." },
+      { q: "Bu qator nima qiladi?", code: "digitalWrite(13, HIGH);", options: ["13-oyoqda yuqori kuchlanish hosil qiladi", "13 ta LEDni yoqadi", "13 soniya kutadi", "13-oyoqdagi kuchlanishni o‘qiydi"], why: "HIGH yuqori daraja degani. Arduino Uno’da bu 5 V, shuning uchun oyoqqa ulangan LED yonadi." },
+      { q: "Dastur bu qatorda qancha kutadi?", code: "delay(200);", options: ["0,2 soniya", "2 soniya", "20 soniya", "200 soniya"], why: "delay() millisekundda o‘lchaydi. 1000 ms bir soniya, demak 200 ms 0,2 soniya." },
+      { q: "Quvvat o‘chib yonganda dastur nega yo‘qolmaydi?", options: ["U Flash xotirada saqlanadi", "U RAM xotirada saqlanadi", "Kompyuter uni qayta yuboradi", "LED uni eslab qoladi"], why: "Flash quvvatsiz ham saqlaydi. RAM esa quvvat uzilishi bilan tozalanadi." },
+    ],
+    task: "Wokwi simulyatorida yangi Arduino Uno loyihasini oching, shu kodni yozing va pauzani o‘zgartirib ko‘ring.",
+    links: [
+      { label: "Arduino video ma’ruzalari, o‘zbekcha (Andijon mashinasozlik instituti)", url: "https://hufocw.org/Course/834" },
+      { label: "Wokwi: brauzerdagi Arduino simulyatori", url: "https://wokwi.com" },
+    ],
+  },
+  {
+    id: "fw2", track: "firmware", minutes: 5, sim: "boards", art: "boards",
+    title: "Arduino, ESP32 yoki STM32",
+    hook: "Loyihaga Wi-Fi kerak bo‘lsa, qaysi plata?",
+    guess: { options: ["Arduino Uno", "ESP32", "STM32 Blue Pill"], right: 1 },
+    tryTitle: "To‘rtta loyihaga plata tanlang",
+    missions: [
+      "Har bir loyihaga eng mos platani toping.",
+    ],
+    why: [
+      { fig: "specs", title: "Uch plata, uch xil kuch", text: "ESP32 tez va xotirasi katta, ichida Wi-Fi va Bluetooth bor. Arduino Uno sodda. STM32 kichik, aniq va sanoatda ko‘p ishlatiladi." },
+      { fig: "levels", title: "Avval kuchlanishga qarang", text: "Arduino Uno oyoqlari 5 V, ESP32 va STM32 esa 3,3 V bilan ishlaydi. 5 V li signalni ESP32 oyog‘iga to‘g‘ridan-to‘g‘ri ulamang: chip kuyishi mumkin." },
+      { fig: "choose", title: "Tanlash tartibi", text: "Shu to‘rt savolga javob bersangiz, plata o‘zi tanlanadi. Eng kuchli plata emas, vazifaga yetadigan eng soddasi yaxshi." },
+    ],
+    quiz: [
+      { q: "Qaysi platada Wi-Fi o‘rnatilgan?", options: ["ESP32", "Arduino Uno R3", "STM32F103 (Blue Pill)", "Uchalasida ham"], why: "ESP32 ichida Wi-Fi va Bluetooth bor. Qolgan ikkitasiga alohida modul ulash kerak." },
+      { q: "5 V chiqaradigan sensorni ESP32 ga qanday ulaysiz?", options: ["Signalni 3,3 V ga tushirib", "To‘g‘ridan-to‘g‘ri", "Teskari ulab", "Uni ulashning iloji yo‘q"], why: "ESP32 oyoqlari 3,3 V uchun mo‘ljallangan. Kuchlanish bo‘luvchi (ikki rezistor) yoki daraja o‘zgartirgich signalni tushiradi." },
+      { q: "Dastur katta rasmni xotirada ushlab turishi kerak. Qaysi biri mosroq?", options: ["ESP32", "Arduino Uno R3", "STM32F103C8", "Farqi yo‘q"], why: "Operativ xotira: ESP32 da 520 KB, STM32F103C8 da 20 KB, Arduino Uno’da atigi 2 KB." },
+      { q: "Birinchi loyiha: LED va tugma, internet kerak emas. Eng sodda tanlov qaysi?", options: ["Arduino Uno", "ESP32, chunki u eng kuchli", "STM32, chunki u 32 bitli", "Uchalasini birga ulash"], why: "Vazifaga yetadigan eng sodda plata yaxshi. Uno uchun misollar ko‘p va 5 V li detallar to‘g‘ridan-to‘g‘ri ulanadi." },
+    ],
+    task: "Jamoangizning navbatdagi loyihasini oling va to‘rt savolga yozma javob bering: aloqa, kuchlanish, xotira, tajriba.",
+    links: [
+      { label: "Wokwi qo‘llaydigan platalar ro‘yxati (inglizcha)", url: "https://docs.wokwi.com/getting-started/supported-hardware" },
+      { label: "ESP32 ma’lumotnomasi, Espressif (inglizcha)", url: "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf" },
+    ],
+  },
+  {
+    id: "fw3", track: "firmware", minutes: 6, sim: "bounce", art: "press",
+    title: "Tugma va LED",
+    hook: "Tugma bir marta bosilganda nega ikki marta sanaydi?",
+    guess: { options: ["Barmoq qaltiraydi", "Ichidagi kontakt sakraydi", "Chip juda sekin ishlaydi"], right: 1 },
+    tryTitle: "Tugmani bosing, sanoqni to'g'rilang",
+    missions: [
+      "Kutish 0 ms turganda tugmani 3 marta bosing. Sanoq to'g'rimi?",
+      "Kutishni 5–100 ms orasiga qo'yib, 5 marta bosing. Sonlar teng chiqsin.",
+      "Endi 300 ms yoki ko'proq qo'yib, tez-tez bosing. Nima yo'qoldi?",
+    ],
+    why: [
+      { fig: "pullup", title: "Tugma oyoqni nolga ulaydi", text: "INPUT_PULLUP oyoqni chip ichidagi rezistor orqali plusga tortib turadi, shuning uchun bo'sh holatda 1 o'qiladi. Bosilganda oyoq GND ga ulanadi va 0 bo'ladi." },
+      { fig: "chatter", title: "Kontakt darrov tinchimaydi", text: "Metall plastinka tegishi bilan bir necha marta sakraydi, bu odatda 1–6 ms davom etadi. Chip shu vaqtda minglab marta o'qishga ulguradi va har sakrashni bosish deb sanaydi." },
+      { fig: "quiet", title: "Yechim: biroz qaramaslik", text: "Birinchi o'zgarishni sezgach, 20–50 ms davomida kelgan signallar hisobga olinmaydi. Buni debounce deyishadi. Odam bunday kechikishni sezmaydi." },
+    ],
+    quiz: [
+      { q: "INPUT_PULLUP bilan ulangan tugma bosildi. digitalRead nima qaytaradi?", options: ["0, ya'ni LOW", "1, ya'ni HIGH", "5", "Hech narsa"], why: "Tugma oyoqni GND ga ulaydi. Shuning uchun bosilgan holat 0, qo'yib yuborilgani 1 bo'ladi." },
+      { q: "Tugma bitta bosishni 3 deb sanayapti. Birinchi bo'lib nimani tuzatasiz?", options: ["20–50 ms kutish qo'shaman", "Kuchliroq plata olaman", "LEDni almashtiraman", "Yo'g'onroq sim ishlataman"], why: "Bu kontakt titrashi. Qisqa kutish uni e'tibordan chetda qoldiradi." },
+      { q: "Kutish vaqtini 500 ms qildingiz. Qanday yangi muammo chiqadi?", options: ["Tez-tez bosilsa, ba'zilari sanalmaydi", "Sanoq ikki barobar oshadi", "LED kuyib qoladi", "Tugma teskari ishlaydi"], why: "Dastur yarim soniya tugmaga qaramaydi. Shu payt kelgan bosish yo'qoladi." },
+      { q: "Oyoq hech narsaga ulanmagan, INPUT_PULLUP ham yozilmagan. Nima o'qiladi?", options: ["Tasodifiy 0 va 1", "Doim 0", "Doim 1", "Xato xabari"], why: "Osilib qolgan oyoq atrofdagi shovqinni ushlaydi. Rezistor uni aniq holatda tutib turadi." },
+    ],
+    task: "Tugmaning bir oyog'ini 2-oyoqqa, ikkinchisini GND ga ulang. Bosishlarni sanab, Serial monitorga chiqaring. Avval kutishsiz, keyin 30 ms bilan sinang.",
+    links: [
+      { label: "Jack Ganssle: tugmalar titrashini o'lchash (inglizcha, PDF)", url: "https://my.eng.utah.edu/~cs5780/debouncing.pdf" },
+    ],
+  },
+  {
+    id: "fw4", track: "firmware", minutes: 6, sim: "pwm", art: "dimmer",
+    title: "Analog o'qish va PWM",
+    hook: "Raqamli oyoq LEDni qanday xira yoqadi?",
+    guess: { options: ["Juda tez yoqib-o'chirib turadi", "Kuchlanishni 2 V ga tushiradi", "LEDning yarmini yoqadi"], right: 0 },
+    tryTitle: "Miltillashni tekis yorug'likka aylantiring",
+    missions: [
+      "LED miltillayapti. Chastotani oshirib, uni tekis yondiring.",
+      "Yorug'likni 25 foizga tushiring.",
+      "Boshqaruvni potensiometrga bering va uni oxirigacha burang.",
+    ],
+    why: [
+      { fig: "flicker", title: "Ko'z tez miltillashni sezmaydi", text: "Oyoq faqat 0 yoki 5 V bera oladi. Lekin soniyasiga 490 marta yoqib-o'chirilsa, ko'z buni tekis va xiraroq yorug'lik deb ko'radi. Bu PWM deyiladi." },
+      { fig: "pwm3", title: "Yoniq vaqt ko'paysa, yorug'lik oshadi", text: "Har davrning necha foizida oyoq yoniq turishi to'ldirish deyiladi. analogWrite 0 dan 255 gacha son oladi: 128 taxminan yarmi, 255 doim yoniq." },
+      { fig: "adcsteps", title: "Kuchlanish songa aylanadi", text: "Potensiometr 0 dan 5 V gacha kuchlanish beradi. analogRead uni 0 dan 1023 gacha songa aylantiradi. Shu sonni 4 ga bo'lsangiz, analogWrite uchun tayyor qiymat chiqadi." },
+    ],
+    quiz: [
+      { q: "LED qanday yonadi?", code: "analogWrite(9, 64);", options: ["Taxminan 25 foiz yorug'likda", "To'liq yorug'likda", "64 soniya yonadi", "64 marta miltillaydi"], why: "64 / 255 ≈ 0,25. Oyoq har davrning chorak qismida yoniq turadi." },
+      { q: "Arduino Uno'da A0 oyoqda 2,5 V bor. analogRead(A0) nechaga yaqin son qaytaradi?", options: ["512", "2", "255", "1023"], why: "2,5 V butun oraliqning yarmi, 1023 ning yarmi esa taxminan 512." },
+      { q: "PWM chastotasini 2 Hz qildingiz. LED nima qiladi?", options: ["Miltillab turadi", "Tekis va xira yonadi", "Umuman yonmaydi", "Kuyib qoladi"], why: "Soniyasiga 2 marta yonib-o'chishni ko'z bemalol ko'radi. Tekis ko'rinishi uchun 100 Hz dan yuqori kerak." },
+      { q: "ESP32 da analogRead 0 dan 4095 gacha beradi. Uni 0–255 oralig'iga qanday o'tkazasiz?", options: ["16 ga bo'laman", "4 ga bo'laman", "2 ga bo'laman", "255 ni ayiraman"], why: "4096 / 256 = 16. Arduino Uno'da esa 1024 / 256 = 4." },
+    ],
+    task: "Potensiometrning o'rta oyog'ini A0 ga, LEDni 220 Ω rezistor bilan 9-oyoqqa ulang. Buragichni bursangiz, yorug'lik silliq o'zgarsin.",
+    links: [
+      { label: "Arduino: PWM sirlari (inglizcha)", url: "https://docs.arduino.cc/tutorials/generic/secrets-of-arduino-pwm/" },
+      { label: "Espressif: ESP32 da ledcAttach (inglizcha)", url: "https://docs.espressif.com/projects/arduino-esp32/en/latest/api/ledc.html" },
+    ],
+  },
+  {
+    id: "fw5", track: "firmware", minutes: 6, sim: "bus", art: "bus",
+    title: "UART, I2C, SPI",
+    hook: "Ikki simda bir nechta sensor qanday gaplashadi?",
+    guess: { options: ["Hammasi birdan gapiradi", "Har biriga alohida sim bor", "Har sensorning o'z manzili bor"], right: 2 },
+    tryTitle: "Sensorni manzili bilan chaqiring",
+    missions: [
+      "0x76 manzilni chaqirib, haroratni oling.",
+      "Ikkinchi xuddi shunday sensorni ulang va yana 0x76 ni chaqiring.",
+      "To'qnashuvni tuzating va ikkinchi sensorni yangi manzilidan chaqiring.",
+    ],
+    why: [
+      { fig: "names", title: "Avval ism, keyin gap", text: "Chip umumiy simga manzil yuboradi. Uni hamma eshitadi, lekin faqat manzili mos kelgan qurilma javob beradi. Shuning uchun ikki simga o'nlab sensor ulasa bo'ladi." },
+      { fig: "wires", title: "Uch til, uch xil ulanish", text: "UART ikki qurilmani ulaydi, masalan chip va GPS. I2C ikki simda ko'p sensorni tutadi. SPI ko'proq sim oladi, lekin eng tezi: ekran va SD karta uchun." },
+      { fig: "letter", title: "Simda faqat 0 va 1 yuradi", text: "Bitta harf ham o'nta bo'lak bo'lib ketadi: start, 8 bit va stop. Ikki tomon tezlikni bir xil bilishi shart. Aks holda ekranda g'alati belgilar chiqadi." },
+    ],
+    quiz: [
+      { q: "Loyihada OLED ekran, harorat sensori va soat moduli bor. Eng kam sim bilan qaysi aloqada ulaysiz?", options: ["I2C", "UART", "SPI", "Wi-Fi"], why: "Uchala modul ham I2C da ishlaydi va ikkita umumiy simga ulanadi." },
+      { q: "Serial monitorda harflar o'rniga g'alati belgilar chiqyapti. Eng ko'p uchraydigan sabab nima?", options: ["Ikki tomonda tezlik har xil", "Sim juda qisqa", "Sensor manzili noto'g'ri", "Kompyuterda internet yo'q"], why: "Kodda Serial.begin(9600) bo'lsa, monitorda ham 9600 tanlangan bo'lishi kerak." },
+      { q: "UART ulashda birinchi plataning TX oyog'i ikkinchisining qaysi oyog'iga boradi?", options: ["RX", "TX", "GND", "5 V"], why: "TX yuboradi, RX qabul qiladi, shuning uchun simlar ayqash ulanadi. GND lar ham birlashtiriladi." },
+      { q: "Bitta shinada ikkita bir xil BME280 bor. Nima qilasiz?", options: ["Birining SDO oyog'ini 3,3 V ga ulab, manzilini 0x77 qilaman", "Ikkalasini ham 0x76 da qoldiraman", "Simlarni uzunroq qilaman", "Dasturni ikki marta yuklayman"], why: "SDO holati manzilni tanlaydi: GND da 0x76, 3,3 V da 0x77." },
+    ],
+    task: "I2C sensor yoki ekranni ulang (ESP32 da SDA 21, SCL 22) va darslikdagi skaner dasturi bilan uning manzilini toping.",
+    links: [
+      { label: "Adafruit: I2C manzillarini qidirish (inglizcha)", url: "https://learn.adafruit.com/scanning-i2c-addresses?view=all" },
+      { label: "Adafruit: bir nechta I2C qurilma bilan ishlash (inglizcha)", url: "https://learn.adafruit.com/working-with-multiple-i2c-devices?view=all" },
+    ],
+  },
+  {
+    id: "fw6", track: "firmware", minutes: 6, sim: "millis", art: "timer",
+    title: "Taymer va uzilish",
+    hook: "delay() paytida tugma nega ishlamaydi?",
+    guess: { options: ["Tugmaga quvvat yetmaydi", "Chip kutish bilan band", "Tugma buzilgan"], right: 1 },
+    tryTitle: "Yo'qolgan bosishlarni toping",
+    missions: [
+      "delay() rejimida tugmani ko'p marta bosib, ikki bosishni yo'qoting.",
+      "millis() ga o'tib, 3 marta bosing. Nechtasi sezildi?",
+      "Uzilishni tanlang, pauzani 1500 ms dan oshiring va 3 marta bosing.",
+    ],
+    why: [
+      { fig: "watch", title: "delay() chipni qotirib qo'yadi", text: "delay(5000) paytida chip 5 soniya hech narsa qilmaydi: tugmaga ham, sensorga ham qaramaydi. millis() bilan esa u ora-orada soatga qarab, boshqa ishlarni bajaraveradi." },
+      { fig: "since", title: "Kutmaymiz, vaqtni solishtiramiz", text: "millis() plata yoqilgandan beri o'tgan vaqtni beradi. Oxirgi ish vaqtini eslab qolasiz. Farq 1000 ga yetsa, LEDni almashtirib, yangi vaqtni yozib qo'yasiz." },
+      { fig: "doorbell", title: "Uzilish eshik qo'ng'irog'iga o'xshaydi", text: "Tugma signali chipni ishidan bir lahza chaqiradi. U qisqa funksiyani bajaradi va to'xtagan joyidan davom etadi. Juda qisqa va shoshilinch signallar uchun qulay." },
+    ],
+    quiz: [
+      { q: "Shu qator bajarilayotganda tugma bir marta tez bosildi. loop() uni sezadimi?", code: "delay(3000);", options: ["Yo'q, chip 3 soniya kutish bilan band", "Ha, darhol sezadi", "Ha, lekin ikki marta sanaydi", "Faqat LED yoniq bo'lsa sezadi"], why: "delay() tugamaguncha keyingi qatorga o'tilmaydi, tugma ham tekshirilmaydi." },
+      { q: "LED qanchada bir almashadi?", code: "if (millis() - oxirgi >= 500) {\n  oxirgi = millis();\n  yon = !yon;\n}", options: ["Har 0,5 soniyada", "Har 5 soniyada", "Har 500 soniyada", "Faqat bir marta"], why: "Farq 500 ms ga yetganda LED almashadi va oxirgi vaqt yangilanadi." },
+      { q: "Uzilish funksiyasi ichida nima qilgan ma'qul?", options: ["Bitta belgini o'zgartirib, darrov chiqish", "delay() bilan biroz kutish", "Serial orqali uzun matn yozish", "Internetdan ma'lumot olish"], why: "Uzilish davomida boshqa ishlar to'xtab turadi. Uzun ishni loop() bajargani yaxshi." },
+      { q: "Ikki LED har xil oraliqda miltillashi kerak. Qaysi yo'l to'g'ri?", options: ["millis() va har LEDga alohida vaqt o'zgaruvchisi", "Ikkita delay() ketma-ket", "Ikkinchi plata olish", "delay() qiymatini 0 qilish"], why: "Har ishning o'z oxirgi vaqti bo'lsa, ular bir-biriga xalaqit bermaydi." },
+    ],
+    task: "Blink dasturini delay() siz, millis() bilan qayta yozing. Keyin tugma qo'shing: u ikkinchi LEDni darhol yoqsin.",
+    links: [
+      { label: "Adafruit: bir vaqtda bir nechta ish (inglizcha)", url: "https://learn.adafruit.com/multi-tasking-the-arduino-part-2/overview?view=all" },
+    ],
+  },
+  {
+    id: "fw7", track: "firmware", minutes: 6, sim: "wifi", art: "wifi",
+    title: "ESP32 va Wi-Fi",
+    hook: "LEDni telefondan qanday yoqamiz?",
+    guess: { options: ["ESP32 ning o'zi kichik sayt ochadi", "Faqat pullik ilova orqali", "Telefonga sim ulaymiz"], right: 0 },
+    tryTitle: "So'rovni telefondan LEDgacha yetkazing",
+    missions: [
+      "ESP32 ni o'zi eshita oladigan tarmoqqa ulang.",
+      "Sahifadagi tugma bilan LEDni yoqing va so'rov yo'lini kuzating.",
+      "Telefon tarmog'i almashib qoldi. Tuzating va LEDni yana boshqaring.",
+    ],
+    why: [
+      { fig: "request", title: "Telefon so'raydi, ESP32 javob beradi", text: "Sahifadagi tugma ESP32 manziliga /on so'rovini yuboradi. ESP32 uni o'qib, oyoqni yoqadi va \"200 OK\" deb qaytaradi. Oddiy saytlar ham shunday ishlaydi." },
+      { fig: "bands24", title: "Faqat 2,4 GHz", text: "ESP32 radiosi 5 GHz tarmoqni ko'rmaydi. Router ikkalasini bitta nom bilan tarqatsa ham, 2,4 GHz yoqilgan bo'lishi kerak. Bu to'lqin devordan ham yaxshiroq o'tadi." },
+      { fig: "sleepma", title: "Wi-Fi ko'p tok oladi", text: "Yuborish paytida ESP32 240 mA gacha oladi, chuqur uyquda esa 0,01 mA. Batareyali loyihada chip uyg'onadi, ma'lumotni yuboradi va yana uxlaydi." },
+    ],
+    quiz: [
+      { q: "ESP32 manzili 192.168.1.42. Telefon mobil internetda, sahifa ochilmayapti. Nima qilasiz?", options: ["Telefonni o'sha Wi-Fi'ga ulayman", "Manzilni qayta-qayta yozaman", "LEDni almashtiraman", "ESP32 ni o'chirib qo'yaman"], why: "192.168 bilan boshlanadigan manzil faqat o'sha tarmoq ichida ishlaydi." },
+      { q: "Parol to'g'ri, lekin ESP32 uy Wi-Fi'siga ulana olmayapti. Yana nimani tekshirasiz?", options: ["Tarmoq 2,4 GHz ekanini", "Telefon zaryadini", "LED rangini", "Kompyuter ovozini"], why: "ESP32 5 GHz tarmoqni umuman ko'rmaydi." },
+      { q: "Bu qator nima qiladi?", code: "server.on(\"/on\", yoq);", options: ["/on so'rovi kelsa, yoq funksiyasini chaqiradi", "LEDni darhol yoqadi", "Wi-Fi'ni yoqadi", "Telefonga xabar yuboradi"], why: "Veb-server har manzilga funksiya bog'laydi. U faqat so'rov kelganda ishlaydi." },
+      { q: "Batareyali datchik soatiga bir marta ma'lumot yuboradi. Qolgan vaqtda ESP32 nima qilsin?", options: ["Chuqur uyquda tursin", "Wi-Fi'ga ulanib tursin", "LEDni yoqib tursin", "To'xtovsiz o'lchab tursin"], why: "Chuqur uyquda tok minglab barobar kam. Wi-Fi'ga ulanib turish batareyani tez tugatadi." },
+    ],
+    task: "Darslikdagi veb-server kodini ESP32 ga yuklang, Wi-Fi nomi va parolini yozing. Serial monitorda chiqqan manzilni telefonda oching.",
+    links: [
+      { label: "Random Nerd Tutorials: ESP32 veb-server (inglizcha)", url: "https://randomnerdtutorials.com/esp32-web-server-beginners-guide/" },
+      { label: "Espressif: ESP32 Wi-Fi kutubxonasi (inglizcha)", url: "https://docs.espressif.com/projects/arduino-esp32/en/latest/libraries/wifi.html" },
+    ],
+  },
+  {
+    id: "fw8", track: "firmware", minutes: 6, sim: "cube", art: "stm",
+    title: "STM32 va CubeIDE",
+    hook: "Arduino'dan keyingi qadam qanday?",
+    guess: { options: ["Hamma kodni noldan yozamiz", "Arduino IDE'ni yangilaymiz", "Oyoqlarni rasmda sozlaymiz, asosiy kodni dastur yozadi"], right: 2 },
+    tryTitle: "Oyoqlarga vazifa bering",
+    missions: [
+      "PC13 oyog'ini LED uchun GPIO_Output qiling.",
+      "UART oching: PA9 ga USART1_TX, PA10 ga USART1_RX bering.",
+      "Taktni 72 MHz ga yetkazing.",
+    ],
+    why: [
+      { fig: "pipeline", title: "Rasmdan chipgacha to'rt qadam", text: "CubeMX da oyoqlarni tanlaysiz, u sozlash kodini yozadi. CubeIDE kodni yig'adi, ST-Link esa chipga yozadi. CubeIDE 2.0 dan beri CubeMX alohida dastur." },
+      { fig: "keepzone", title: "O'z kodingizni belgilar orasiga yozing", text: "CubeMX da sozlamani o'zgartirsangiz, u faylni qayta yozadi. USER CODE BEGIN va END orasidagi qatorlarga tegmaydi. Undan tashqarida yozilgani o'chib ketadi." },
+      { fig: "pll", title: "Takt ko'paytiriladi", text: "Platadagi kvars 8 MHz beradi. Chip ichidagi PLL uni 9 ga ko'paytirib, 72 MHz qiladi. Taymer, UART va ADC tezligi ham shu taktdan hisoblanadi." },
+    ],
+    quiz: [
+      { q: "Kodni USER CODE belgilaridan tashqariga yozdingiz, keyin CubeMX da oyoq qo'shib, kodni qayta yaratdingiz. Nima bo'ladi?", options: ["Yozganingiz o'chib ketadi", "Hech narsa o'zgarmaydi", "Kod ikki marta ishlaydi", "Chip kuyadi"], why: "CubeMX faylni qayta yozadi va faqat belgilar orasidagi qatorlarni saqlaydi." },
+      { q: "Arduino'dagi digitalWrite ning HAL dagi o'xshashi qaysi?", options: ["HAL_GPIO_WritePin", "HAL_Delay", "HAL_UART_Transmit", "HAL_ADC_Start"], why: "HAL funksiyasi qurilma nomi bilan boshlanadi. Oyoqni boshqarish GPIO bo'limida." },
+      { q: "Kvars 8 MHz, ko'paytirgich 6. Protsessor takti qancha?", options: ["48 MHz", "14 MHz", "72 MHz", "8 MHz"], why: "8 × 6 = 48 MHz. F103 uchun eng yuqori chegara 72 MHz." },
+      { q: "PA13 (SWDIO) oyog'ini oddiy chiqish qilib qo'ydingiz. Qanday muammo chiqadi?", options: ["ST-Link chipni topa olmay qoladi", "LED yorqinroq yonadi", "Takt 8 MHz ga tushadi", "Hech qanday"], why: "Bu oyoq dastur yuklash uchun. Uni band qilsangiz, chipni BOOT0 orqali qutqarishga to'g'ri keladi." },
+    ],
+    task: "CubeMX da STM32F103C8 uchun loyiha oching: PC13 chiqish, Serial Wire yoqilgan, takt 72 MHz. Kodni yarating va LEDni 500 ms da miltillating.",
+    links: [
+      { label: "ST: STM32 bilan birinchi qadamlar (inglizcha)", url: "https://wiki.st.com/stm32mcu/wiki/STM32StepByStep:Getting_started_with_STM32_:_STM32_step_by_step" },
+      { label: "ST: CubeIDE 2.0 da nima o'zgardi (inglizcha)", url: "https://community.st.com/t5/developer-news/stm32cubeide-2-0-0-interoperability-instead-of-integration/ba-p/856658" },
+    ],
+  },
+];

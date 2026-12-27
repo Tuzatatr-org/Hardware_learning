@@ -1,0 +1,21 @@
+<!doctype html><html lang="uz" data-mode="demo"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulyator sinovi</title><link rel="stylesheet" href="../app/css/app.css">
+<!-- Bitta simulyatorni alohida ko'rish: python3 -m http.server, keyin /dev/lab.html?sim=resistors&track=hardware&theme=dark -->
+<style>.lab .mission{position:static}</style>
+<body><div class="lesson lab" id="app"><div class="lbody"><div class="wrap"><div class="mission"><i>1</i><p>Topshiriq</p></div><div class="stage"></div></div></div></div>
+<script type="module">
+const q = new URLSearchParams(location.search);
+document.getElementById("app").dataset.track = q.get("track") || "hardware";
+if (q.get("theme")) document.documentElement.dataset.theme = q.get("theme");
+window.solved = [];
+if (q.get("sim")) {
+  const { default: sim } = await import(`../app/js/sims/${q.get("sim")}.js`);
+  window.stop = sim(document.querySelector(".stage"), { solve: (i) => { window.solved.push(i); document.querySelector(".mission p").textContent = `Bajarildi: ${window.solved.join(", ")}`; } });
+  window.sim = document.querySelector(".stage").sim;
+}
+if (q.get("figs")) {
+  const { figs, heroArt } = await import(`../app/js/${q.get("figs")}.js`);
+  document.querySelector(".stage").innerHTML = `<div class="why">${Object.entries(figs).map(([k, f]) => `<section><figure>${f()}</figure><h3>${k}</h3></section>`).join("")}</div>${Object.entries(heroArt).map(([k, f]) => `<div style="background:var(--mask);margin:12px 0;border-radius:12px">${f()}</div><p>${k}</p>`).join("")}`;
+}
+window.ready = true;
+</script></body></html>
